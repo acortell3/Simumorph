@@ -104,34 +104,3 @@ build_s <- function(x, sing.vals = F, fou.pars = F, npts){
 
 } 
 
-############################################################
-## Check that it works
-#library(Momocs)
-
-#amp_pha_mat <- readRDS("../../Simu_geos/Utilities/amp_pha_mat.rds") ## Amplitude and phase matrix
-#shape <- amp_pha_mat[1,]
-#shape <- unlist(shape)
-#shape <- build_s(shape, sing.vals = F, fou.pars = F, npts = 150) 
-#plot(shape[[2]])
-#plot(shape)
-#shape[[1]]
-
-#str(shape)
-
-#amp_pha_t <- unlist(as.data.frame(amp_pha_mat[1,]))
-
-## Rebuild parameters from harmonic/phase values
-## Build vectors for selection
-#A_vec <- c(1:(length(amp_pha_t)/2))
-#Ph_vec <- c(((length(amp_pha_t)/2)+1):length(amp_pha_t))
-		
-#Ax <- amp_pha_t[A_vec[A_vec %% 2 == 1]] ## Select odds
-#Ay <- amp_pha_t[A_vec[A_vec %% 2 == 0]] ## Select evens
-#Phix <- amp_pha_t[Ph_vec[Ph_vec %% 2 == 1]]
-#Phiy <- amp_pha_t[Ph_vec[Ph_vec %% 2 == 0]]
-
-#shape_df <- data.frame(Ax,Ay,Phix,Phiy)
-
-#shape_svt <- build_s(shape_df, sing.vals = T, fou.pars = T, npts = 150) 
-#plot(shape_svt[[2]])
-#shape_svt[[1]]

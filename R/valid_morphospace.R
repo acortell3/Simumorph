@@ -81,12 +81,4 @@ valid_morphospace <- function(x,k,rnd,plotvalues = T, msize = 1.2, lsize = 1, tr
 	}
 }
 	
-#valid_morphospace(x = mat, k =1 , rnd = rnd,plotvalues = T)
-	
-	
-
-
-
-
-
 

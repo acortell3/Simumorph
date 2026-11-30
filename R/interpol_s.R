@@ -127,39 +127,3 @@ interpol_s <- function(shape1, shape2, method = c("mean","sequence","weighted"),
 	}
 }
 
-### Check that it works
-#library(Momocs)
-#library(Simumorph)
-#mpars <- readRDS("../../Simu_geos/Utilities/geo_out.rds")
-
-#geo_out_li <- slice(mpars, c(26,27))
-#morpho_pars_li <- list()
-#morpho_pars_li <- efourier(coo_center(coo_scale(coo_alignxax(geo_out_li))),nb.h = n.harm, norm = F, start = T)
-
-## Interpolate linear values for three middle shapes
-
-#s1 <- data.frame("an" =  morpho_pars_li[1][1:7],
-#		 "bn" =  morpho_pars_li[1][8:14],
-#		 "cn" =  morpho_pars_li[1][15:21],
-#		 "dn" =  morpho_pars_li[1][22:28])
-#s2 <- list("an" =  morpho_pars_li[2][1:7],
-#	   "bn" =  morpho_pars_li[2][8:14],
-#	   "cn" =  morpho_pars_li[2][15:21],
-#	   "dn" =  morpho_pars_li[2][22:28])
-
-## Try with signgle shape
-#int_shape <- interpol_s(shape1 = s1, shape2 = s2, method = "maen", npts = 120, fou.pars = T)
-#plot(int_shape[[2]], type = "l")
-
-## Try with sequence
-#int_shape <- interpol_s(shape1 = s1, shape2 = s2, method = "sequence", npts = 120, fou.pars = T, n.shapes = 3)
-
-#par(mfrow = c(1,3))
-#plot(int_shape[[1]]$Shape, type = "l", asp = 1)
-#plot(int_shape[[2]]$Shape, type = "l", asp = 1)
-#plot(int_shape[[3]]$Shape, type = "l", asp = 1)
-
-
-
-
-
