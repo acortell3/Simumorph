@@ -43,6 +43,9 @@
 
 simumorph <- function(x, m.space, init, init.from.morphospace = T, target, target.from.morphospace = T, method = c("AtoA","AtoB","AtoMult","Free"), sim, npts, a = 0.2, e = 0.15, dynamic_e = F, f = 100, int.allowed = F, only.shapes = F, max.attempts = 500, speedAtoB = 0){
 
+	method <- match.arg(method)
+	print(paste0("Method selected '", method, "'"))
+
 	## Define starting shape
 	i_shape <- m.space[init,]
 
@@ -50,10 +53,8 @@ simumorph <- function(x, m.space, init, init.from.morphospace = T, target, targe
 	## For the case of the free simulation
 	if (method == "Free" | method == "AtoA"){
 		target <- init		
-		tar_vals <- m.space[init,]
 		tar_shape <- build_s(unlist(m.space[init,]), fou.pars = F, npts = npts)
 	} else if (method == "AtoB"){
-		tar_vals <- m.space[target,]
 		tar_shape <- build_s(unlist(m.space[target,]), fou.pars = F, npts = npts)
 		if ((e+speedAtoB)<=0){
 			stop("e + speedAtoB must be higher than 0")
